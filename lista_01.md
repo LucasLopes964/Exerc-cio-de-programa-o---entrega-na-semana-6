@@ -228,13 +228,15 @@ console.log(livro.calcularDesconto());
 
 **Como funciona a herança nesse contexto:**
 
-A palavra-chave `extends` faz com que `Livro` herde todos os atributos e métodos de `Produto`. Isso significa que `Livro` já "nasce" com `nome`, `preco` e o método `calcularDesconto()` — sem precisar reescrevê-los do zero.
+A palavra-chave `extends` faz com que `Livro` herde todos os atributos e métodos de `Produto`. Isso quer dizer que `Livro` já nasce com `nome`, `preco` e o método `calcularDesconto()` — sem precisar escrever tudo denovo do zero.
 
-Dentro do construtor de `Livro`, `super(nome, preco)` é obrigatório: ele chama o construtor da classe pai, garantindo que `this.nome` e `this.preco` sejam inicializados corretamente antes de qualquer outra coisa.
+Dentro do construtor de `Livro`, `super(nome, preco)` é obrigatório: ele chama o construtor da classe pai, garantindo que `this.nome` e `this.preco` seja inicializados corretamente antes de qualquer outra coisa.
 
 **Como funciona a sobrescrita do método:**
 
-Ao definir `calcularDesconto()` novamente em `Livro`, estamos fazendo *method overriding* (sobrescrita). Quando o método é chamado em uma instância de `Livro`, o JavaScript usa a versão da classe filha. Quando chamado em uma instância de `Produto`, usa a versão da classe pai. Isso é polimorfismo: o mesmo nome de método se comporta de forma diferente dependendo do tipo do objeto.
+Quando a gente define `calcularDesconto()` denovo em `Livro`, estamos fazendo *method overriding* (sobrescrita). Quando o método é chamado em uma instância de `Livro`, o JavaScript usa a versão da classe filha. Quando é chamado em uma instância de `Produto`, usa a versão da classe pai.
+
+Isso é o polimorfismo, que basicamente quer dizer que o mesmo nome de método pode se comportar de forma diferente dependendo do tipo do objeto.
 
 ```
 Produto
@@ -244,4 +246,4 @@ Livro
  └── calcularDesconto() → 20% de desconto
 ```
 
-Se `Livro` precisasse aproveitar parte da lógica do pai, poderia chamar `super.calcularDesconto()` dentro do método sobrescrito — mas neste caso a lógica é completamente substituída.
+Se `Livro` precisasse aproveitar parte da lógica do pai, poderia chamar `super.calcularDesconto()` dentro do método sobrescrito — mas nesse caso a lógica é completamente substituído.
